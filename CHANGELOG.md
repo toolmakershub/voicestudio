@@ -4,6 +4,10 @@ All notable changes to Voice Studio. Versions follow MAJOR.MINOR.PATCH (see RELE
 Add new items under **Unreleased** as you work; they move into a version heading when you release.
 
 ## Unreleased
+- `POST /api/gpu/release`: frees the graphics card for other programs (ToolMakersHub Studio calls it before
+  its local AI model runs). Chatterbox parks in system memory and the Indian-language worker unloads; the next
+  generation moves Chatterbox back to the GPU automatically. On a 6 GB laptop GPU this stops Studio's model and
+  Chatterbox from both spilling into slow shared memory.
 - Open source: AGPL-3.0 licence, CLA, contributing guide, security policy, third-party licence list.
 
 ## v0.5.0 — 2026-11-23
