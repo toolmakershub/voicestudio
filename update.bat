@@ -16,7 +16,8 @@ if not exist .git (
   echo Download the latest release zip from GitHub instead.
   goto :deps
 )
-git fetch --tags --quiet origin || (echo Could not reach GitHub. & pause & exit /b 1)
+REM --force: a release tag that was moved on GitHub replaces the old local copy instead of stopping the update.
+git fetch --tags --force --quiet origin || (echo git fetch failed. Check the internet connection, or run "git fetch --tags --force" in this folder to see the reason. & pause & exit /b 1)
 set LATEST=
 for /f %%t in ('git tag --list "v*" --sort=-v:refname') do if not defined LATEST set LATEST=%%t
 echo Updating to %LATEST% ...

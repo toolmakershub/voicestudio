@@ -5,6 +5,11 @@ Add new items under **Unreleased** as you work; they move into a version heading
 
 ## Unreleased
 
+## v0.6.1 — 2026-12-13
+- `update.bat` no longer stops with "Could not reach GitHub" when a release tag was moved on GitHub
+  (for example v0.5.0, re-tagged when Voice Studio went open source): tags are refreshed with `--force`,
+  and a real fetch failure says so.
+
 ## v0.6.0 — 2026-12-13
 - `POST /api/gpu/release`: frees the graphics card for other programs (ToolMakersHub Studio calls it before
   its local AI model runs). Chatterbox parks in system memory and the Indian-language worker unloads; the next
