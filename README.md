@@ -77,6 +77,7 @@ Studio API — app.py (FastAPI, Python 3.11, port 7860)
 | POST | /api/jobs | Start generation (text, engine, voice_id, exaggeration, cfg_weight) |
 | GET | /api/jobs/{id}, /api/jobs/{id}/chunks/{n} | Progress / streamed chunk |
 | POST | /api/jobs/{id}/cancel | Stop |
+| POST | /api/gpu/release | Free the graphics card for another program; the next job takes it back |
 | GET | /api/audio/{id}?format=wav\|mp3, /api/subtitles/{id} | Downloads |
 | GET/POST/DELETE | /api/pronunciations | Pronunciation dictionary |
 | POST | /api/preview-text | How text will be read |

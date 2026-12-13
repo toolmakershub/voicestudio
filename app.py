@@ -648,6 +648,25 @@ def engines():
     ]
 
 
+@app.post("/api/gpu/release")
+def gpu_release():
+    """Free the graphics card for another program (for example ToolMakersHub Studio's local AI model).
+    The Indian-language worker unloads and Chatterbox moves to system memory; the next generation job
+    moves Chatterbox back to the GPU on its own (~1-3 s). Waits for a running job to finish first."""
+    if not GPU_SWAP or _device != "cuda" or _model is None:
+        return {"released": False, "reason": "No model on a CUDA GPU (or VS_GPU_SWAP=0).", "gpu": gpu_info()}
+    with _gpu_lock:
+        try:
+            indic_call("/offload", {}, timeout=30)
+        except Exception:
+            pass   # worker not running: nothing to free
+        try:
+            _chatterbox_to("cpu")
+        except Exception as e:
+            raise HTTPException(500, f"Could not move Chatterbox off the GPU: {e}")
+    return {"released": True, "gpu": gpu_info()}
+
+
 @app.get("/api/voices/{vid}/audio")
 def voice_audio(vid: str):
     with db() as con:
